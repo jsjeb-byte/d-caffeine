@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منيو القهوة - د. كافيين D. caffeine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#120e0b;--card:#1e1712;--gold:#d49b54;--light:#e8b878;--text:#f5efe6;--muted:#a8998a;--border:#36291e}
+    *{box-sizing:border-box;margin:0;padding:0;font-family:"Tajawal",sans-serif}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);line-height:1.6}
+    header{position:sticky;top:0;z-index:1000;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 0 0;background:rgba(18,14,11,.96);border-bottom:1px solid var(--border);backdrop-filter:blur(10px)}
+    .logo{color:var(--gold);font-size:1.5rem;font-weight:800}.logo span{display:block;color:var(--muted);font-size:.7rem;text-align:center;letter-spacing:2px}
+    nav{display:flex;width:100%;gap:8px;overflow-x:auto;padding:4px 16px 12px;scrollbar-width:none;justify-content:safe center}nav::-webkit-scrollbar{display:none}
+    nav a{flex:none;padding:10px 18px;border:1px solid var(--border);border-radius:999px;background:var(--card);color:var(--text);text-decoration:none;font-size:.95rem;white-space:nowrap}
+    nav a.active{background:var(--gold);border-color:var(--gold);color:var(--bg);font-weight:800}
+    .hero{text-align:center;padding:60px 20px;background:linear-gradient(rgba(18,14,11,.6),rgba(18,14,11,.95)),radial-gradient(circle at center,#6b411c 0%,#120e0b 75%);border-bottom:1px solid var(--border)}
+    .hero h1{color:var(--gold);font-size:2.8rem}.hero .en{color:var(--light);font-size:1.1rem;letter-spacing:3px}.hero p{max-width:600px;margin:10px auto 0;color:var(--muted)}
+    .container{max-width:1300px;margin:40px auto;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:25px}
+    .menu-section{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:25px;box-shadow:0 10px 30px rgba(0,0,0,.4);scroll-margin-top:150px}
+    .section-header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:15px}
+    .section-title{color:var(--gold);font-size:1.4rem}.col-headers,.item-prices{display:flex;gap:15px;text-align:center}
+    .col-headers{color:var(--light);font-size:.85rem}.col-headers span,.price-box{min-width:45px}
+    .menu-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed rgba(168,153,138,.15)}
+    .menu-item:last-child{border-bottom:none}.item-info{flex:1;padding-left:10px}.item-name{font-size:1.05rem;font-weight:500}
+    .item-desc{display:block;margin-top:2px;color:var(--muted);font-size:.8rem}.price{color:var(--light);font-size:1.05rem;font-weight:700}.price small{color:var(--muted);font-size:.7rem}
+    .cal{display:block;color:#7d7065;font-size:.7rem}
+    .toggle{display:inline-grid;grid-template-columns:1fr 1fr;position:relative;margin-top:6px;padding:3px;border:1px solid var(--border);border-radius:999px;background:var(--bg)}
+    .toggle::before{content:"";position:absolute;top:3px;bottom:3px;right:3px;width:calc(50% - 3px);border-radius:999px;background:var(--gold);transition:transform .35s}.toggle.big::before{transform:translateX(-100%)}
+    .toggle button{position:relative;min-width:64px;padding:5px 10px;border:0;background:none;color:var(--muted);font-size:.85rem;font-weight:700;cursor:pointer}.toggle button[aria-pressed=true]{color:var(--bg)}
+    .pop{animation:pop .35s ease}@keyframes pop{0%{opacity:.2;transform:scale(.7)}70%{transform:scale(1.12)}}
+    .addon-banner{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;padding:20px;border:1px solid var(--gold);border-radius:10px;background:linear-gradient(90deg,#2b1f16,#1e1712)}
+    .addon-banner h3{color:var(--gold)}.addon-badge{padding:6px 16px;border-radius:20px;background:var(--gold);color:var(--bg);font-size:1.1rem;font-weight:800}
+    .places{max-width:760px;margin:40px auto 0;padding:0 20px;text-align:center}.places h2{margin-bottom:16px;color:var(--gold);font-size:1.6rem}.places>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+    .branch{padding:20px;border:1px solid var(--border);border-radius:14px;background:var(--card)}.branch a{color:var(--light);font-weight:700}.branch .map{display:block;margin-top:12px;padding:10px;border-radius:999px;background:var(--gold);color:var(--bg);text-decoration:none}
+    .promise{width:calc(100% - 40px);max-width:520px;margin:40px auto 0;padding:20px 24px;text-align:center;border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:5px;border-radius:18px;background:var(--card)}
+    .promise span{display:block;color:var(--light);font-weight:700}.promise strong{display:block;color:var(--text);font-size:clamp(1.5rem,6vw,2.2rem);line-height:1.4}
+    footer{text-align:center;margin-top:40px;padding:30px 20px;border-top:1px solid var(--border);color:var(--muted);font-size:.9rem}.maker{margin-top:8px;font-size:.8rem}.maker a{color:inherit}
+    @media(max-width:768px){.hero h1{font-size:2rem}.container{grid-template-columns:1fr}nav{justify-content:flex-start}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">د. كافيين<span dir="ltr">D. caffeine</span></div>
+    <nav>
+      <a href="#boxes">بوكس الجمعات</a><a href="#hot">مشروبات الشتاء</a><a href="#today">قهوة اليوم و V60</a>
+      <a href="#espresso">إسبريسو</a><a href="#milk">مشروبات الحليب</a><a href="#cold">مشروبات باردة</a>
+      <a href="#sweets">الحلى والكرواسون</a><a href="#beans">المحاصيل</a>
+    </nav>
+  </header>
+  <section class="hero"><h1>د. كافيين</h1><div class="en" dir="ltr">D. caffeine</div><p>قهوة مختصة نحمصها بأنفسنا... كل كوب خطوة في رحلة</p></section>
+  <main class="container">
+    <section id="boxes" class="menu-section">
+      <div class="section-header"><h2 class="section-title">بوكس الجمعات</h2><div class="col-headers"><span>6 / لتر</span><span>12 / لترين</span></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">قهوة اليوم إثيوبي</span></div><div class="item-prices"><div class="price-box"><span class="price">30</span><span class="cal">10</span></div><div class="price-box"><span class="price">52</span><span class="cal">20</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">قهوة اليوم كولومبي</span></div><div class="item-prices"><div class="price-box"><span class="price">33</span><span class="cal">10</span></div><div class="price-box"><span class="price">58</span><span class="cal">20</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">كركديه</span></div><div class="item-prices"><div class="price-box"><span class="price">31</span><span class="cal">470 سعرة</span></div><div class="price-box"><span class="price">55</span><span class="cal">940 سعرة</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">يمي كوكيز</span><span class="item-desc">6 قطع / 12 قطعة</span></div><div class="item-prices"><div class="price-box"><span class="price">42</span><span class="cal">2232 سعرة</span></div><div class="price-box"><span class="price">80</span><span class="cal">4464 سعرة</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">ميني كوكيز</span><span class="item-desc">8 قطع / 16 قطعة</span></div><div class="item-prices"><div class="price-box"><span class="price">14.75</span><span class="cal">400 سعرة</span></div><div class="price-box"><span class="price">27.75</span><span class="cal">800 سعرة</span></div></div></div>
+    </section>
+    <section id="hot" class="menu-section">
+      <div class="section-header"><h2 class="section-title">مشروبات الشتاء</h2><div class="col-headers"><span>حار</span></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">سحلب</span></div><div class="item-prices"><div class="price-box"><span class="price">12</span><span class="cal">260 سعرة</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">هوت تشوكلت</span></div><div class="item-prices"><div class="price-box"><span class="price">15</span><span class="cal">220 سعرة</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">قهوة تركية بالحليب</span></div><div class="item-prices"><div class="price-box"><span class="price">11</span><span class="cal">90 سعرة</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">قهوة تركية سادة</span></div><div class="item-prices"><div class="price-box"><span class="price">9</span><span class="cal">5 سعرات</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">قهوة فرنسية</span></div><div class="item-prices"><div class="price-box"><span class="price">9</span><span class="cal">150 سعرة</span></div></div></div>
+    </section>
+    <section id="today" class="menu-section">
+      <div class="section-header"><h2 class="section-title">قهوة اليوم &amp; V60</h2><div class="col-headers"><span>حار</span><span>بارد</span></div></div>
+      <div class="menu-item sized"><div class="item-info"><span class="item-name">قهوة اليوم إثيوبي</span><div class="toggle" role="group" aria-label="حجم قهوة اليوم إثيوبي"><button type="button" data-k="s" aria-pressed="true">صغير</button><button type="button" data-k="l" aria-pressed="false">كبير</button></div></div><div class="item-prices"><div class="price-box" data-s="4|0.09" data-l="7|0.12"><span class="price">4</span><span class="cal">0.09</span></div><div class="price-box" data-s="5|0.09" data-l="8|0.12"><span class="price">5</span><span class="cal">0.09</span></div></div></div>
+      <div class="menu-item sized"><div class="item-info"><span class="item-name">قهوة اليوم كولومبي</span><div class="toggle" role="group" aria-label="حجم قهوة اليوم كولومبي"><button type="button" data-k="s" aria-pressed="true">صغير</button><button type="button" data-k="l" aria-pressed="false">كبير</button></div></div><div class="item-prices"><div class="price-box" data-s="5|0.09" data-l="8|0.12"><span class="price">5</span><span class="cal">0.09</span></div><div class="price-box" data-s="6|0.09" data-l="9|0.12"><span class="price">6</span><span class="cal">0.09</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">في 60 (V60) إثيوبي</span><span class="item-desc">تقطير يدوي</span></div><div class="item-prices"><div class="price-box"><span class="price">14</span><span class="cal">3 سعرات</span></div><div class="price-box"><span class="price">15</span><span class="cal">3 سعرات</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">في 60 (V60) كولومبي</span><span class="item-desc">تقطير يدوي</span></div><div class="item-prices"><div class="price-box"><span class="price">17</span><span class="cal">3 سعرات</span></div><div class="price-box"><span class="price">18</span><span class="cal">3 سعرات</span></div></div></div>
+    </section>
+    <section id="espresso" class="menu-section">
+      <div class="section-header"><h2 class="section-title">إسبريسو &amp; حار فقط</h2><div class="col-headers"><span>حار</span><span>بارد</span></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">إسبريسو</span></div><div class="item-prices"><div class="price-box"><span class="price">9</span><span class="cal">5 سعرات</span></div><div class="price-box"><span class="price">-</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">أمريكانو</span></div><div class="item-prices"><div class="price-box"><span class="price">9</span><span class="cal">5 سعرات</span></div><div class="price-box"><span class="price">10</span><span class="cal">5 سعرات</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">الفريدو</span></div><div class="item-prices"><div class="price-box"><span class="price">-</span></div><div class="price-box"><span class="price">10</span><span class="cal">5 سعرات</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">أمريكانو فوم أوريو</span></div><div class="item-prices"><div class="price-box"><span class="price">-</span></div><div class="price-box"><span class="price">13</span><span class="cal">180 سعرة</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">كورتادو</span><span class="item-desc">حار فقط</span></div><div class="item-prices"><div class="price-box"><span class="price">12</span><span class="cal">95 سعرة</span></div><div class="price-box"><span class="price">-</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">فلات وايت</span><span class="item-desc">حار فقط</span></div><div class="item-prices"><div class="price-box"><span class="price">12</span><span class="cal">140 سعرة</span></div><div class="price-box"><span class="price">-</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">ماكياتو</span><span class="item-desc">حار فقط</span></div><div class="item-prices"><div class="price-box"><span class="price">12</span><span class="cal">10 سعرات</span></div><div class="price-box"><span class="price">-</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">بيكولو</span></div><div class="item-prices"><div class="price-box"><span class="price">13</span><span class="cal">52 سعرة</span></div><div class="price-box"><span class="price">-</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">كابتشينو</span></div><div class="item-prices"><div class="price-box"><span class="price">12</span><span class="cal">157 سعرة</span></div><div class="price-box"><span class="price">-</span></div></div></div>
+    </section>
+    <section id="milk" class="menu-section">
+      <div class="section-header"><h2 class="section-title">مشروبات الحليب</h2><div class="col-headers"><span>حار</span><span>بارد</span></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">لاتيه</span></div><div class="item-prices"><div class="price-box"><span class="price">13</span><span class="cal">176 سعرة</span></div><div class="price-box"><span class="price">15</span><span class="cal">176 سعرة</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">لاتيه بالبندق</span></div><div class="item-prices"><div class="price-box"><span class="price">14</span><span class="cal">230 سعرة</span></div><div class="price-box"><span class="price">15</span><span class="cal">230 سعرة</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">فانيلا لاتيه</span></div><div class="item-prices"><div class="price-box"><span class="price">14</span><span class="cal">230 سعرة</span></div><div class="price-box"><span class="price">15</span><span class="cal">230 سعرة</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">موكا</span></div><div class="item-prices"><div class="price-box"><span class="price">14</span><span class="cal">303 سعرة</span></div><div class="price-box"><span class="price">15</span><span class="cal">303 سعرة</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">سبانش لاتيه</span></div><div class="item-prices"><div class="price-box"><span class="price">16</span><span class="cal">230 سعرة</span></div><div class="price-box"><span class="price">17</span><span class="cal">313 سعرة</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">كوفي توفي</span></div><div class="item-prices"><div class="price-box"><span class="price">16</span><span class="cal">310 سعرة</span></div><div class="price-box"><span class="price">17</span><span class="cal">310 سعرة</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">سولتد كراميل</span></div><div class="item-prices"><div class="price-box"><span class="price">16</span><span class="cal">285 سعرة</span></div><div class="price-box"><span class="price">17</span><span class="cal">285 سعرة</span></div></div></div>
+    </section>
+    <section id="cold" class="menu-section">
+      <div class="section-header"><h2 class="section-title">مشروبات باردة</h2><div class="col-headers"><span>بارد</span></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">آيس كركديه الموزون</span></div><div class="item-prices"><div class="price-box"><span class="price">12</span><span class="cal">166 سعرة</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">آيس تي خوخ</span></div><div class="item-prices"><div class="price-box"><span class="price">12</span><span class="cal">164 سعرة</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">آيس ماتشا</span></div><div class="item-prices"><div class="price-box"><span class="price">17</span><span class="cal">317 سعرة</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">آيس شيكن وايت موكا</span></div><div class="item-prices"><div class="price-box"><span class="price">17</span><span class="cal">421 سعرة</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">آيس موهيتو</span><span class="item-desc">رمان • توت أزرق (بلو) • توت مشكّل</span></div><div class="item-prices"><div class="price-box"><span class="price">13</span><span class="cal">258 سعرة</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">موهيتو باشن فروت</span></div><div class="item-prices"><div class="price-box"><span class="price">13</span><span class="cal">258 سعرة</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">موهيتو دكتور كافيين</span></div><div class="item-prices"><div class="price-box"><span class="price">15</span><span class="cal">260 سعرة</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">سموذي</span><span class="item-desc">مانجو: 220 سعرة • توت أزرق: 194 سعرة</span></div><div class="item-prices"><div class="price-box"><span class="price">15</span></div></div></div>
+    </section>
+    <section id="sweets" class="menu-section">
+      <div class="section-header"><h2 class="section-title">الحلى والكرواسون</h2><div class="col-headers"><span>السعر</span></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">يمي كوكيز (حبة)</span></div><div class="item-prices"><div class="price-box"><span class="price">8</span><span class="cal">372 سعرة</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">ميني كوكيز (حبة)</span></div><div class="item-prices"><div class="price-box"><span class="price">2</span><span class="cal">50 سعرة</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">كرانشي ميلت</span></div><div class="item-prices"><div class="price-box"><span class="price">15</span><span class="cal">311 سعرة</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">سان سبستيان</span></div><div class="item-prices"><div class="price-box"><span class="price">18</span><span class="cal">664 سعرة</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">تشيز كيك</span><span class="item-desc">مانجو: 380 • أوريو: 420 • كراميل: 410 • توت أزرق: 370 سعرة</span></div><div class="item-prices"><div class="price-box"><span class="price">18</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">كرواسون جبن</span></div><div class="item-prices"><div class="price-box"><span class="price">9</span><span class="cal">300 سعرة</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">كرواسون شوكولاتة</span></div><div class="item-prices"><div class="price-box"><span class="price">9</span><span class="cal">320 سعرة</span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">كرواسون سادة</span></div><div class="item-prices"><div class="price-box"><span class="price">9</span><span class="cal">248 سعرة</span></div></div></div>
+    </section>
+    <section id="beans" class="menu-section">
+      <div class="section-header"><h2 class="section-title">محاصيل فاخرة</h2><div class="col-headers"><span>السعر</span></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">إثيوبي (250 جرام)</span></div><div class="item-prices"><div class="price-box"><span class="price">49 <small>ر.س</small></span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name">كولومبي (250 جرام)</span></div><div class="item-prices"><div class="price-box"><span class="price">55 <small>ر.س</small></span></div></div></div>
+      <div class="menu-item"><div class="item-info"><span class="item-name" style="color:var(--gold)">مق حراري</span><span class="item-desc">القهوة علينا والمق عليك</span></div><div class="item-prices"><div class="price-box"><span class="price">22 <small>ر.س</small></span></div></div></div>
+    </section>
+    <div class="addon-banner"><div><h3>أضف نكهة لمشروبك</h3><p style="color:var(--muted)">كراميل • فانيلا • شوكولاتة • بندق</p></div><div class="addon-badge">+3 ر.س</div></div>
+  </main>
+  <section class="places"><h2>مواقعنا</h2><div>
+    <div class="branch"><h3>بجوار المستشفى العام</h3><p>التواصل: <a href="tel:0508617031" dir="ltr">0508617031</a></p><a class="map" href="https://maps.app.goo.gl/ZAes4uq6gUAdDNHr5?g_st=ic" target="_blank" rel="noopener">افتح الموقع على الخريطة</a></div>
+    <div class="branch"><h3>المركب</h3><p>التواصل: <a href="tel:0548550814" dir="ltr">0548550814</a></p><a class="map" href="https://maps.app.goo.gl/NVDy6YzoEnXvt8KH6?g_st=ic" target="_blank" rel="noopener">افتح الموقع على الخريطة</a></div>
+  </div></section>
+  <div class="promise"><span>وعد دكتور كافيين</span><strong>إذا ما عجبك خذ فلوسك</strong></div>
+  <footer><p>جميع الحقوق محفوظة - د. كافيين © 2026</p><p class="maker">إنشاء <a href="tel:0507700836" dir="ltr">0507700836</a></p></footer>
+  <script>
+    const nav=document.querySelector("nav"),links=[...nav.querySelectorAll("a")];
+    let current,locked=false;
+    function mark(a){if(a===current)return;current=a;links.forEach(l=>l.classList.toggle("active",l===a));const r=a.getBoundingClientRect(),n=nav.getBoundingClientRect();nav.scrollBy({left:r.left+r.width/2-n.left-n.width/2,behavior:"smooth"})}
+    function spy(){if(locked)return;const line=document.querySelector("header").offsetHeight+40;let best=links[0],top=-1e9;links.forEach(l=>{const t=document.querySelector(l.hash).getBoundingClientRect().top;if(t<=line&&t>top+5){top=t;best=l}});mark(best)}
+    links.forEach(l=>l.addEventListener("click",()=>{mark(l);locked=true}));
+    ["wheel","touchstart","keydown"].forEach(e=>addEventListener(e,()=>locked=false,{passive:true}));
+    addEventListener("scroll",spy,{passive:true});spy();
+    document.querySelectorAll(".toggle button").forEach(btn=>btn.addEventListener("click",()=>{
+      if(btn.getAttribute("aria-pressed")==="true")return;
+      const t=btn.parentElement,k=btn.dataset.k;t.classList.toggle("big",k==="l");
+      t.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===btn));
+      t.closest(".sized").querySelectorAll(".price-box").forEach(box=>{
+        const [price,cal]=box.dataset[k].split("|");box.children[0].textContent=price;box.children[1].textContent=cal;
+        box.classList.remove("pop");void box.offsetWidth;box.classList.add("pop");
+      });
+    }));
+  </script>
+</body>
+</html>
